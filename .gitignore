@@ -1,0 +1,17 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Sensitive data
+.env
+
+
+# Database and local storage
+chroma_db/
+instance/
+*.sqlite
+
+# Large temporary files
+temp/
+*.log

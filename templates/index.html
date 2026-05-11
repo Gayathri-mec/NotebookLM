@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NotebookLM UI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}"/>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <h1 class="title">Welcome to NotebookLM</h1>
+
+      <div class="header">
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('all')">My notebooks</button>
+          <button class="tab" onclick="switchTab('important')">⭐ Important notebooks</button>
+        </div>
+        <button class="create-btn" onclick="openModal()">+ Create new</button>
+      </div>
+
+      <div class="grid" id="notebookGrid">
+
+        <div class="card-item create-card" onclick="createAndOpen()">
+          <div class="create-icon">+</div>
+          <span class="create-label">Create new notebook</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="overlay hidden">
+    <div class="modal">
+      <h2>Create Notebook</h2>
+      <input type="text" id="notebookName" placeholder="Enter notebook name" />
+      <div class="modal-actions">
+        <button onclick="submitNotebook()">Create</button>
+        <button onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>
